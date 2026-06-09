@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ZedLove - Register Step 5</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .avatar-uploader-layout { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; margin-bottom: 8px; }
+        .avatar-preview-window {
+            width: 120px; height: 120px; border-radius: 50%; background-color: var(--input-bg);
+            border: 2px dashed var(--border-color); display: flex; flex-direction: column;
+            align-items: center; justify-content: center; overflow: hidden; position: relative; cursor: pointer;
+        }
+        .avatar-img-node { width: 100%; height: 100%; object-fit: cover; display: none; position: absolute; inset: 0; z-index: 5; }
+        .avatar-placeholder-icon { font-size: 28px; color: var(--text-dark-gray); margin-bottom: 4px; z-index: 2; }
+        .avatar-upload-subtext { font-size: 11px; font-weight: 700; color: var(--text-gray); text-transform: uppercase; letter-spacing: 0.5px; z-index: 2; }
+        .bio-textarea-node { width: 100%; min-height: 110px; background-color: var(--input-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px; color: var(--text-white); font-size: 15px; font-family: inherit; outline: none; resize: none; }
+        .bio-textarea-node:focus { border-color: var(--brand-red); }
+    </style>
+</head>
+<body>
+
+    <header class="app-header">
+        <a href="register4.html" style="color: #ffffff; font-size: 20px; text-decoration: none;"><i class="fa-solid fa-chevron-left"></i></a>
+        <span class="brand-text">Zed<span class="brand-accent">Love</span></span>
+    </header>
+
+    <main class="login-viewport-container">
+        <div class="login-card-container">
+            
+            <div class="login-title-block">
+                <div style="color: var(--brand-red); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Step 5 of 6</div>
+                <h2>Profile Media</h2>
+                <p>Upload a nice photo and write a short description</p>
+            </div>
+
+            <form class="login-form-group" action="register6.html" method="GET">
+                <div class="avatar-uploader-layout">
+                    <label for="native-file-picker" class="avatar-preview-window">
+                        <i class="fa-solid fa-camera avatar-placeholder-icon" id="icon-layer"></i>
+                        <span class="avatar-upload-subtext" id="text-layer">Add Photo</span>
+                        <img src="#" alt="Preview" class="avatar-img-node" id="preview-image-element">
+                    </label>
+                    <input type="file" id="native-file-picker" accept="image/*" style="display: none;" required>
+                </div>
+
+                <div class="input-wrapper" style="margin-top: 8px;">
+                    <label for="reg-user-bio">About Me (Bio)</label>
+                    <textarea id="reg-user-bio" class="bio-textarea-node" placeholder="Share a little bit about yourself..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit-login" style="margin-top: 16px;">
+                    Continue <i class="fa-solid fa-arrow-right" style="margin-left: 6px; font-size: 14px;"></i>
+                </button>
+            </form>
+
+        </div>
+    </main>
+
+    <nav class="bottom-navigation-bar">
+        <a href="index.html" class="nav-item-node"><i class="fa-solid fa-fire"></i><span>Home</span></a>
+        <a href="#" class="nav-item-node"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></a>
+        <a href="chat.html" class="nav-item-node"><i class="fa-solid fa-comments"></i><span>Chat</span></a>
+        <a href="profile.html" class="nav-item-node active-tab"><i class="fa-solid fa-circle-user"></i><span>Profile</span></a>
+    </nav>
+
+    <script>
+        document.getElementById('native-file-picker').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imgElement = document.getElementById('preview-image-element');
+                    imgElement.src = e.target.result;
+                    imgElement.style.display = 'block';
+                    document.getElementById('icon-layer').style.display = 'none';
+                    document.getElementById('text-layer').style.display = 'none';
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>

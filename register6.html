@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ZedLove - Register Step 6</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <a href="register5.html" style="color: #ffffff; font-size: 20px; text-decoration: none;"><i class="fa-solid fa-chevron-left"></i></a>
+        <span class="brand-text">Zed<span class="brand-accent">Love</span></span>
+    </header>
+
+    <main class="login-viewport-container">
+        <div class="login-card-container" style="position: relative; overflow: hidden;">
+            
+            <div class="login-title-block">
+                <div style="color: var(--brand-red); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Step 6 of 6</div>
+                <h2>Verification</h2>
+                <p>Connect your active WhatsApp line to complete verification</p>
+            </div>
+
+            <div class="message-sent-popup" id="registration-complete-toast" style="top: 50%; font-size: 14px; white-space: nowrap;">
+                <span class="popup-glow-text">Account Verified</span><span class="popup-accent-mark">!</span>
+            </div>
+
+            <form class="login-form-group" id="registration-final-form" onsubmit="event.preventDefault();">
+                <div class="input-wrapper">
+                    <label for="reg-whatsapp-phone">WhatsApp Phone Number</label>
+                    <i class="fa-brands fa-whatsapp input-icon" style="color: #25d366; font-size: 17px;"></i>
+                    <input type="tel" id="reg-whatsapp-phone" class="input-field-node" placeholder="e.g., 0971234567" required>
+                </div>
+
+                <div style="font-size: 12px; color: var(--text-gray); line-height: 1.5; background-color: rgba(255,255,255,0.02); padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); margin-top: 4px;">
+                    <i class="fa-solid fa-shield-halved" style="color: var(--brand-red); margin-right: 4px;"></i> 
+                    Connecting your WhatsApp allows system interactions to route directly to your messaging dashboard safely.
+                </div>
+
+                <button type="submit" class="btn-submit-login" style="margin-top: 16px;">
+                    Complete Setup <i class="fa-solid fa-check-double" style="margin-left: 6px; font-size: 14px;"></i>
+                </button>
+            </form>
+
+        </div>
+    </main>
+
+    <nav class="bottom-navigation-bar">
+        <a href="index.html" class="nav-item-node"><i class="fa-solid fa-fire"></i><span>Home</span></a>
+        <a href="#" class="nav-item-node"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></a>
+        <a href="chat.html" class="nav-item-node"><i class="fa-solid fa-comments"></i><span>Chat</span></a>
+        <a href="profile.html" class="nav-item-node active-tab"><i class="fa-solid fa-circle-user"></i><span>Profile</span></a>
+    </nav>
+
+    <script>
+        document.getElementById('registration-final-form').addEventListener('submit', function() {
+            const toast = document.getElementById('registration-complete-toast');
+            toast.classList.add('popup-active');
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

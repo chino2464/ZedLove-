@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ZedLove - Chat Room</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+    <header class="app-header" style="background-color: #ffffff; border-bottom: 1px solid #e4e4e7; justify-content: space-between;">
+        <a href="chat.html" style="color: #0891b2; font-size: 22px; text-decoration: none;" aria-label="Go Back">
+            <i class="fa-solid fa-chevron-left"></i>
+        </a>
+        
+        <div style="display: flex; align-items: center; gap: 10px; position: absolute; left: 50%; transform: translateX(-50%);">
+            <img id="room-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80" alt="Avatar" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover;">
+            <span id="room-username" style="color: #18181b; font-weight: 700; font-size: 16px;">Marrien</span>
+        </div>
+
+        <div style="color: #00d2ff; display: flex; gap: 4px; font-size: 6px; cursor: pointer;">
+            <i class="fa-solid fa-circle"></i>
+            <i class="fa-solid fa-circle"></i>
+            <i class="fa-solid fa-circle"></i>
+        </div>
+    </header>
+
+    <main class="chat-viewport-scroller" style="background-color: #ffffff; padding-bottom: 80px;">
+        
+        <div style="text-align: center; color: #71717a; font-size: 14px; margin: 16px 0;">
+            Today
+        </div>
+
+        <div id="messages-container-stream" style="display: flex; flex-direction: column; padding: 0 16px; gap: 12px; width: 100%;">
+            
+            <div style="align-self: flex-end; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; max-width: 75%;">
+                <div style="background-color: #0066cc; color: #ffffff; padding: 10px 16px; border-radius: 20px 20px 4px 20px; font-size: 16px;">
+                    hi
+                </div>
+                <div style="display: flex; align-items: center; gap: 4px; color: #71717a; font-size: 13px;">
+                    <i class="fa-solid fa-circle-check" style="color: #0066cc;"></i> Sent
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div style="position: fixed; bottom: 0; left: 0; right: 0; background-color: #ffffff; border-top: 1px solid #e4e4e7; padding: 12px 16px; display: flex; align-items: center; gap: 12px; max-width: 412px; margin: 0 auto; z-index: 60;">
+        <input type="text" 
+               id="chat-text-input-field" 
+               placeholder="Type a message" 
+               style="flex: 1; height: 44px; border: none; background-color: transparent; outline: none; font-size: 16px; color: #18181b;"
+               aria-label="Message Input Box">
+        
+        <button id="btn-send-message-node" 
+                style="background: none; border: none; color: #00d2ff; font-size: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer;"
+                aria-label="Submit Message">
+            <i class="fa-solid fa-circle-arrow-right"></i>
+        </button>
+    </div>
+
+    <script>
+        // Parse current context username parameter strings 
+        const urlParams = new URLSearchParams(window.location.search);
+        const username = urlParams.get('user') || 'Marrien';
+        document.getElementById('room-username').textContent = username;
+
+        // Apply corresponding avatar frame matches dynamically
+        const avatarMap = {
+            'Marrien': 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150',
+            'Taizya': 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150',
+            'Patience': 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150',
+            'Rosemary': 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150'
+        };
+        if(avatarMap[username]) {
+            document.getElementById('room-avatar').src = avatarMap[username];
+        }
+
+        // Handle sending custom active inline logs 
+        const sendBtn = document.getElementById('btn-send-message-node');
+        const inputField = document.getElementById('chat-text-input-field');
+        const msgContainer = document.getElementById('messages-container-stream');
+
+        sendBtn.addEventListener('click', function() {
+            const text = inputField.value.trim();
+            if(!text) return;
+
+            const targetBubble = document.createElement('div');
+            targetBubble.style.alignSelf = 'flex-end';
+            targetBubble.style.display = 'flex';
+            targetBubble.style.flexDirection = 'column';
+            targetBubble.style.alignItems = 'flex-end';
+            targetBubble.style.gap = '4px';
+            targetBubble.style.maxWidth = '75%';
+
+            targetBubble.innerHTML = `
+                <div style="background-color: #0066cc; color: #ffffff; padding: 10px 16px; border-radius: 20px 20px 4px 20px; font-size: 16px; word-break: break-word;">
+                    ${text}
+                </div>
+                <div style="display: flex; align-items: center; gap: 4px; color: #71717a; font-size: 13px;">
+                    <i class="fa-solid fa-circle-check" style="color: #0066cc;"></i> Sent
+                </div>
+            `;
+            
+            msgContainer.appendChild(targetBubble);
+            inputField.value = '';
+            
+            // Auto scroll container down to latest active conversation message node
+            window.scrollTo(0, document.body.scrollHeight);
+        });
+
+        // Trigger action mapping on physical keyboard Enter tap input
+        inputField.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                sendBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>

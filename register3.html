@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ZedLove - Register Step 3</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .preference-option-card {
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            user-select: none;
+        }
+        .preference-option-card:active { transform: scale(0.98); }
+        .preference-icon-box {
+            width: 44px; height: 44px; border-radius: 12px;
+            background-color: rgba(255, 255, 255, 0.05);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; color: var(--text-gray); transition: all 0.2s ease;
+        }
+        .preference-details-box { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+        .preference-title { font-size: 16px; font-weight: 700; color: var(--text-white); }
+        .preference-subtext { font-size: 13px; color: var(--text-gray); }
+        .preference-checkbox-marker {
+            width: 20px; height: 20px; border-radius: 50%;
+            border: 2px solid var(--border-color);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 10px; color: transparent; transition: all 0.2s ease;
+        }
+        .preference-option-card.is-selected { border-color: var(--brand-red); background-color: rgba(230, 0, 26, 0.04); }
+        .preference-option-card.is-selected .preference-icon-box { background-color: var(--brand-red); color: var(--text-white); }
+        .preference-option-card.is-selected .preference-checkbox-marker { border-color: var(--brand-red); background-color: var(--brand-red); color: var(--text-white); }
+    </style>
+</head>
+<body>
+
+    <header class="app-header">
+        <a href="register2.html" style="color: #ffffff; font-size: 20px; text-decoration: none;"><i class="fa-solid fa-chevron-left"></i></a>
+        <span class="brand-text">Zed<span class="brand-accent">Love</span></span>
+    </header>
+
+    <main class="login-viewport-container">
+        <div class="login-card-container">
+            
+            <div class="login-title-block">
+                <div style="color: var(--brand-red); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Step 3 of 6</div>
+                <h2>Preferences</h2>
+                <p>What exactly are you looking for on ZedLove?</p>
+            </div>
+
+            <form class="login-form-group" action="register4.html" method="GET" id="registration-step-3-form">
+                <input type="hidden" name="preference_choice" id="selected-preference-value" required>
+
+                <div class="preference-option-card" data-value="dating">
+                    <div class="preference-icon-box"><i class="fa-solid fa-heart"></i></div>
+                    <div class="preference-details-box"><span class="preference-title">Dating</span><span class="preference-subtext">Looking for a romantic connection</span></div>
+                    <div class="preference-checkbox-marker"><i class="fa-solid fa-check"></i></div>
+                </div>
+
+                <div class="preference-option-card" data-value="friends">
+                    <div class="preference-icon-box"><i class="fa-solid fa-user-group"></i></div>
+                    <div class="preference-details-box"><span class="preference-title">Friends</span><span class="preference-subtext">Meet new people</span></div>
+                    <div class="preference-checkbox-marker"><i class="fa-solid fa-check"></i></div>
+                </div>
+
+                <div class="preference-option-card" data-value="marriage">
+                    <div class="preference-icon-box"><i class="fa-solid fa-ring"></i></div>
+                    <div class="preference-details-box"><span class="preference-title">Marriage</span><span class="preference-subtext">Looking for a life partner</span></div>
+                    <div class="preference-checkbox-marker"><i class="fa-solid fa-check"></i></div>
+                </div>
+
+                <div class="preference-option-card" data-value="mingle">
+                    <div class="preference-icon-box"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="preference-details-box"><span class="preference-title">Single & Ready to mingle</span><span class="preference-subtext">Open to dynamic options</span></div>
+                    <div class="preference-checkbox-marker"><i class="fa-solid fa-check"></i></div>
+                </div>
+
+                <button type="submit" class="btn-submit-login" style="margin-top: 16px;">
+                    Continue <i class="fa-solid fa-arrow-right" style="margin-left: 6px; font-size: 14px;"></i>
+                </button>
+            </form>
+
+        </div>
+    </main>
+
+    <nav class="bottom-navigation-bar">
+        <a href="index.html" class="nav-item-node"><i class="fa-solid fa-fire"></i><span>Home</span></a>
+        <a href="#" class="nav-item-node"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></a>
+        <a href="chat.html" class="nav-item-node"><i class="fa-solid fa-comments"></i><span>Chat</span></a>
+        <a href="profile.html" class="nav-item-node active-tab"><i class="fa-solid fa-circle-user"></i><span>Profile</span></a>
+    </nav>
+
+    <script>
+        const cards = document.querySelectorAll('.preference-option-card');
+        const hiddenInput = document.getElementById('selected-preference-value');
+        cards.forEach(card => {
+            card.addEventListener('click', function() {
+                cards.forEach(c => c.classList.remove('is-selected'));
+                this.classList.add('is-selected');
+                hiddenInput.value = this.getAttribute('data-value');
+            });
+        });
+        document.getElementById('registration-step-3-form').addEventListener('submit', function(e) {
+            if (!hiddenInput.value) {
+                e.preventDefault();
+                alert("Please select one of the connection preferences to proceed.");
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ZedLove - Register Step 1</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <a href="profile.html" style="color: #ffffff; font-size: 20px; text-decoration: none;"><i class="fa-solid fa-chevron-left"></i></a>
+        <span class="brand-text">Zed<span class="brand-accent">Love</span></span>
+    </header>
+
+    <main class="login-viewport-container">
+        <div class="login-card-container">
+            
+            <div class="login-title-block">
+                <div style="color: var(--brand-red); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Step 1 of 6</div>
+                <h2>Create Account</h2>
+                <p>Set up your unique identity to begin matching</p>
+            </div>
+
+            <form class="login-form-group" action="register2.html" method="GET" id="registration-step-1-form">
+                
+                <!-- Username -->
+                <div class="input-wrapper">
+                    <label for="reg-username">Username</label>
+                    <i class="fa-solid fa-user-tag input-icon"></i>
+                    <input type="text" id="reg-username" class="input-field-node" required placeholder="Choose a unique username">
+                </div>
+
+                <!-- Gender Dropdown -->
+                <div class="input-wrapper">
+                    <label for="reg-gender">Gender</label>
+                    <i class="fa-solid fa-venus-mars input-icon"></i>
+                    <select id="reg-gender" class="input-field-node" style="appearance: none; -webkit-appearance: none; background-image: url('data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'12\' height=\'12\' viewBox=\'0 0 4 5\'><path fill=\'%2371717a\' d=\'M2 0L0 2h4zm0 5L0 3h4z\'/></svg>'); background-repeat: no-repeat; background-position: calc(100% - 16px) center;" required>
+                        <option value="" disabled selected hidden>Select your gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+
+                <!-- Date of Birth Calendar Dropdown -->
+                <div class="input-wrapper">
+                    <label for="reg-dob">Date of Birth</label>
+                    <i class="fa-solid fa-calendar-days input-icon"></i>
+                    <input type="date" id="reg-dob" class="input-field-node" required style="color-scheme: dark;">
+                </div>
+
+                <!-- Password -->
+                <div class="input-wrapper">
+                    <label for="reg-password">Password</label>
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <input type="password" id="reg-password" class="input-field-node" required placeholder="••••••••">
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="input-wrapper">
+                    <label for="reg-confirm-password">Confirm Password</label>
+                    <i class="fa-solid fa-shield-heart input-icon"></i>
+                    <input type="password" id="reg-confirm-password" class="input-field-node" required placeholder="••••••••">
+                </div>
+
+                <button type="submit" class="btn-submit-login" style="margin-top: 16px;">
+                    Continue <i class="fa-solid fa-arrow-right" style="margin-left: 6px; font-size: 14px;"></i>
+                </button>
+            </form>
+
+            <div class="signup-redirect-footer">
+                Already have an account? <a href="profile.html">Login</a>
+            </div>
+
+        </div>
+    </main>
+
+    <nav class="bottom-navigation-bar">
+        <a href="index.html" class="nav-item-node"><i class="fa-solid fa-fire"></i><span>Home</span></a>
+        <a href="#" class="nav-item-node"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></a>
+        <a href="chat.html" class="nav-item-node"><i class="fa-solid fa-comments"></i><span>Chat</span></a>
+        <a href="profile.html" class="nav-item-node active-tab"><i class="fa-solid fa-circle-user"></i><span>Profile</span></a>
+    </nav>
+
+    <script>
+        // Simple front-end validation check to verify passwords match before moving to step 2
+        document.getElementById('registration-step-1-form').addEventListener('submit', function(e) {
+            const password = document.getElementById('reg-password').value;
+            const confirmPassword = document.getElementById('reg-confirm-password').value;
+
+            if (password !== confirmPassword) {
+                e.preventDefault();
+                alert("Passwords do not match. Please re-enter your details.");
+            }
+        });
+    </script>
+</body>
+</html>

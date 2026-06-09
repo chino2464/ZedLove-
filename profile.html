@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ZedLove - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <span class="brand-text">Zed<span class="brand-accent">Love</span></span>
+    </header>
+
+    <main class="login-viewport-container">
+        <div class="login-card-container">
+            
+            <div class="login-title-block">
+                <h2>Welcome Back</h2>
+                <p>Log in to continue your connection journey</p>
+            </div>
+
+            <form class="login-form-group" action="index.html" method="GET">
+                
+                <div class="input-wrapper">
+                    <label for="login-username">Username</label>
+                    <i class="fa-solid fa-user input-icon"></i>
+                    <input type="text" id="login-username" class="input-field-node" placeholder="e.g., Mwansa_99" required>
+                </div>
+
+                <div class="input-wrapper">
+                    <label for="login-password">Password</label>
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <input type="password" id="login-password" class="input-field-node" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn-submit-login">Log In</button>
+            </form>
+
+            <div class="signup-redirect-footer">
+                Don't have an account? <a href="register1.html">Sign Up</a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FULLY ROUTED MATRIX NAVBAR -->
+    <nav class="bottom-navigation-bar">
+        <a href="index.html" class="nav-item-node"><i class="fa-solid fa-fire"></i><span>Home</span></a>
+        <a href="search.html" class="nav-item-node"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></a>
+        <a href="rewards.html" class="nav-item-node"><i class="fa-solid fa-gift"></i><span>Rewards</span></a>
+        <a href="chat.html" class="nav-item-node"><i class="fa-solid fa-comments"></i><span>Chat</span></a>
+        <a href="profile.html" class="nav-item-node active-tab"><i class="fa-solid fa-circle-user"></i><span>Profile</span></a>
+    </nav>
+
+</body>
+</html>

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ZedLove - Referral Rewards</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        /* Base Viewport Fix for Scrolling Content */
+        .main-viewport {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow-y: auto;
+            padding-top: 64px; /* Account for fixed top header */
+            margin-bottom: 74px; /* Account for fixed navigation menu */
+            background-color: var(--bg-black);
+        }
+
+        /* CENTERED BRAND APP HEADER */
+        .app-header {
+            width: 100%;
+            height: 64px;
+            background-color: var(--surface-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 16px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 50;
+            max-width: 412px;
+            margin: 0 auto;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .brand-text-center {
+            font-size: 24px; 
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            user-select: none;
+            color: var(--text-white);
+            text-decoration: none;
+        }
+
+        .brand-accent {
+            color: var(--brand-red);
+        }
+
+        /* REFERRAL HERO CARD */
+        .rewards-hero-card {
+            background: linear-gradient(135deg, var(--surface-card) 0%, #1a1e24 100%);
+            margin: 16px;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+
+        .rewards-hero-card h2 {
+            color: var(--text-white);
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .rewards-hero-card p {
+            color: var(--text-gray);
+            font-size: 13px;
+            line-height: 1.4;
+            margin-bottom: 16px;
+        }
+
+        /* SHARE BOX DISPLAY */
+        .share-code-box {
+            display: flex;
+            align-items: center;
+            background-color: var(--bg-black);
+            border: 1px dashed rgba(0, 188, 212, 0.4);
+            padding: 10px 14px;
+            border-radius: 12px;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .code-display {
+            font-family: 'Courier New', Courier, monospace;
+            color: #00bcd4;
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-white);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 4px 8px;
+        }
+
+        .copy-btn:active {
+            color: #00bcd4;
+        }
+
+        .invite-cta-btn {
+            width: 100%;
+            background-color: var(--brand-red);
+            color: var(--text-white);
+            border: none;
+            padding: 12px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .invite-cta-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* PROGRESS TRACKER STYLING */
+        .progress-tracking-panel {
+            padding: 0 16px;
+            margin-bottom: 20px;
+        }
+
+        .panel-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .panel-title-row h3 {
+            color: var(--text-white);
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .stat-badges-group {
+            display: flex;
+            gap: 6px;
+        }
+
+        .invite-counter-badge {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: var(--text-white);
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            border: 1px solid var(--border-color);
+        }
+
+        .milestones-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .milestone-item {
+            background-color: var(--surface-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .milestone-item.unlocked {
+            border-color: #00bcd4;
+            background: linear-gradient(90deg, var(--surface-card) 0%, rgba(0, 188, 212, 0.04) 100%);
+        }
+
+        .milestone-status-icon {
+            font-size: 20px;
+            color: var(--text-dark-gray);
+            width: 24px;
+            text-align: center;
+        }
+
+        .unlocked .milestone-status-icon {
+            color: #00bcd4;
+        }
+
+        .milestone-details {
+            flex: 1;
+        }
+
+        .milestone-headline {
+            color: var(--text-white);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .milestone-subtext {
+            color: var(--text-gray);
+            font-size: 12px;
+            line-height: 1.3;
+        }
+
+        .milestone-target-pill {
+            background-color: var(--bg-black);
+            color: var(--text-dark-gray);
+            border: 1px solid var(--border-color);
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .unlocked .milestone-target-pill {
+            background-color: rgba(0, 188, 212, 0.12);
+            color: #00bcd4;
+            border-color: #00bcd4;
+        }
+
+        /* SIMULATION SANDBOX */
+        .simulation-sandbox {
+            margin: 0 16px 20px 16px;
+            background-color: #0d0d0d;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .sandbox-header {
+            color: var(--text-gray);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sandbox-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sandbox-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .sandbox-btn {
+            background-color: rgba(255,255,255,0.04);
+            border: 1px solid var(--border-color);
+            color: var(--text-white);
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .sandbox-btn:active {
+            background-color: rgba(255,255,255,0.08);
+        }
+
+        .btn-reset {
+            grid-column: span 2;
+            border-color: rgba(230, 0, 26, 0.3);
+            color: var(--text-gray);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="app-header">
+        <a href="index.html" class="brand-text-center">Zed<span class="brand-accent">Love</span></a>
+    </header>
+
+    <main class="main-viewport">
+        
+        <section class="rewards-hero-card">
+            <h2>ZedLove Rewards System</h2>
+            <p>Invite friends using your custom referral code to claim increased swipes and unlock high-tier Premium subscription access parameters dynamically.</p>
+            
+            <div class="share-code-box">
+                <span class="code-display" id="referral-code-label">ZED-77X9-26</span>
+                <button class="copy-btn" id="copy-code-trigger" aria-label="Copy Code">
+                    <i class="fa-regular fa-copy"></i>
+                </button>
+            </div>
+
+            <button class="invite-cta-btn" id="share-link-trigger">
+                <i class="fa-solid fa-share-nodes"></i> Share Invite Link
+            </button>
+        </section>
+
+        <section class="progress-tracking-panel">
+            <div class="panel-title-row">
+                <h3>Terms & Conditions Milestones</h3>
+                <div class="stat-badges-group">
+                    <span class="invite-counter-badge" id="reg-count-display">0 Registered</span>
+                    <span class="invite-counter-badge" id="sub-count-display">0 Subscribed</span>
+                </div>
+            </div>
+
+            <div class="milestones-stack">
+                <div class="milestone-item" id="tier-reg-10">
+                    <div class="milestone-status-icon">
+                        <i class="fa-solid fa-circle-check" id="icon-reg-10"></i>
+                    </div>
+                    <div class="milestone-details">
+                        <div class="milestone-headline">Swipe Allocation Reward</div>
+                        <div class="milestone-subtext">Receive +20 swipe interactions added directly into your account profile balancing limit</div>
+                    </div>
+                    <div class="milestone-target-pill">10+ Invites</div>
+                </div>
+
+                <div class="milestone-item" id="tier-sub-5">
+                    <div class="milestone-status-icon">
+                        <i class="fa-solid fa-circle-check" id="icon-sub-5"></i>
+                    </div>
+                    <div class="milestone-details">
+                        <div class="milestone-headline">Hourly Premium Access</div>
+                        <div class="milestone-subtext">Unlocks complete system access configurations for a continuous 5-hour operational runtime window</div>
+                    </div>
+                    <div class="milestone-target-pill">5+ Paid Subs</div>
+                </div>
+
+                <div class="milestone-item" id="tier-sub-20">
+                    <div class="milestone-status-icon">
+                        <i class="fa-solid fa-circle-check" id="icon-sub-20"></i>
+                    </div>
+                    <div class="milestone-details">
+                        <div class="milestone-headline">Extended Subscription Tier</div>
+                        <div class="milestone-subtext">Grants a full 5 Days database premium validation parameter change onto your account nodes</div>
+                    </div>
+                    <div class="milestone-target-pill">20+ Paid Subs</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="simulation-sandbox">
+            <div class="sandbox-header"><i class="fa-solid fa-gears"></i> Referral Account Field Simulator</div>
+            <div class="sandbox-actions">
+                <div class="sandbox-row">
+                    <button class="sandbox-btn" onclick="addSimulatedUser(false)">+1 Register Only</button>
+                    <button class="sandbox-btn" onclick="addSimulatedUser(true)">+1 Register & Subscribe</button>
+                </div>
+                <div class="sandbox-row">
+                    <button class="sandbox-btn" onclick="bulkSimulate(10)">+10 Quick Invites</button>
+                    <button class="sandbox-btn" onclick="bulkSimulate(20)">+20 Quick Premium Subs</button>
+                </div>
+                <button class="sandbox-btn btn-reset" onclick="resetSimulatedSchema()">Reset Schema Fields</button>
+            </div>
+        </section>
+
+    </main>
+
+    <nav class="bottom-navigation-bar">
+        <a href="index.html" class="nav-item-node"><i class="fa-solid fa-fire"></i><span>Home</span></a>
+        <a href="search.html" class="nav-item-node"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></a>
+        <a href="rewards.html" class="nav-item-node active-tab"><i class="fa-solid fa-gift"></i><span>Rewards</span></a>
+        <a href="chat.html" class="nav-item-node"><i class="fa-solid fa-comments"></i><span>Chat</span></a>
+        <a href="profile.html" class="nav-item-node"><i class="fa-solid fa-circle-user"></i><span>Profile</span></a>
+    </nav>
+
+    <script>
+        // Database simulation representation mapping fields 
+        let referralAccountState = {
+            referral_code: "ZED-77X9-26",
+            invites_registered_count: 0,
+            invites_subscribed_count: 0,
+            rewarded_swipes_allocated: 0,
+            premium_duration_hours: 0,
+            premium_duration_days: 0
+        };
+
+        function evaluateRewardsSystemLogic() {
+            const regs = referralAccountState.invites_registered_count;
+            const subs = referralAccountState.invites_subscribed_count;
+
+            // Update layout badges
+            document.getElementById('reg-count-display').innerText = `${regs} Registered`;
+            document.getElementById('sub-count-display').innerText = `${subs} Subscribed`;
+
+            // Threshold Criterion 1: 10+ Successfully Register -> 20 Swipes Reward
+            if (regs >= 10) {
+                document.getElementById('tier-reg-10').classList.add('unlocked');
+                referralAccountState.rewarded_swipes_allocated = 20;
+            } else {
+                document.getElementById('tier-reg-10').classList.remove('unlocked');
+                referralAccountState.rewarded_swipes_allocated = 0;
+            }
+
+            // Threshold Criterion 2: 5+ Successfully Subscribe -> 5 Hours Subscription
+            if (subs >= 5) {
+                document.getElementById('tier-sub-5').classList.add('unlocked');
+                referralAccountState.premium_duration_hours = 5;
+            } else {
+                document.getElementById('tier-sub-5').classList.remove('unlocked');
+                referralAccountState.premium_duration_hours = 0;
+            }
+
+            // Threshold Criterion 3: 20+ Successfully Subscribe -> 5 Days Subscription
+            if (subs >= 20) {
+                document.getElementById('tier-sub-20').classList.add('unlocked');
+                referralAccountState.premium_duration_days = 5;
+            } else {
+                document.getElementById('tier-sub-20').classList.remove('unlocked');
+                referralAccountState.premium_duration_days = 0;
+            }
+        }
+
+        // Logic function simulation routes
+        function addSimulatedUser(isSubscribed) {
+            referralAccountState.invites_registered_count += 1;
+            if (isSubscribed) {
+                referralAccountState.invites_subscribed_count += 1;
+            }
+            evaluateRewardsSystemLogic();
+        }
+
+        function bulkSimulate(type) {
+            if (type === 10) {
+                referralAccountState.invites_registered_count += 10;
+            } else if (type === 20) {
+                referralAccountState.invites_registered_count += 20;
+                referralAccountState.invites_subscribed_count += 20;
+            }
+            evaluateRewardsSystemLogic();
+        }
+
+        function resetSimulatedSchema() {
+            referralAccountState.invites_registered_count = 0;
+            referralAccountState.invites_subscribed_count = 0;
+            referralAccountState.rewarded_swipes_allocated = 0;
+            referralAccountState.premium_duration_hours = 0;
+            referralAccountState.premium_duration_days = 0;
+            evaluateRewardsSystemLogic();
+        }
+
+        // Action handles
+        document.getElementById('copy-code-trigger').addEventListener('click', function() {
+            navigator.clipboard.writeText(referralAccountState.referral_code);
+            alert("Referral code copied successfully.");
+        });
+
+        document.getElementById('share-link-trigger').addEventListener('click', function() {
+            const inviteUrl = `https://zedlove.app/register?ref=${referralAccountState.referral_code}`;
+            navigator.clipboard.writeText(inviteUrl);
+            alert("Invite URL Copied to clipboard node:\n" + inviteUrl);
+        });
+
+        // Bootstrap load sequence
+        evaluateRewardsSystemLogic();
+    </script>
+</body>
+</html>

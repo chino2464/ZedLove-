@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ZedLove - Register Step 4</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .interests-grid-layout { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; margin-top: 8px; }
+        .interest-selectable-pill {
+            background-color: var(--input-bg); border: 1px solid var(--border-color);
+            border-radius: 14px; padding: 14px; display: flex; align-items: center; gap: 10px;
+            cursor: pointer; user-select: none; transition: all 0.2s ease;
+        }
+        .interest-selectable-pill:active { transform: scale(0.96); }
+        .interest-selectable-pill i { font-size: 16px; color: var(--text-gray); transition: color 0.2s ease; }
+        .interest-label-text { font-size: 14px; font-weight: 600; color: var(--text-white); }
+        .interest-selectable-pill.is-active { border-color: var(--brand-red); background-color: rgba(230, 0, 26, 0.05); }
+        .interest-selectable-pill.is-active i { color: var(--brand-red); }
+    </style>
+</head>
+<body>
+
+    <header class="app-header">
+        <a href="register3.html" style="color: #ffffff; font-size: 20px; text-decoration: none;"><i class="fa-solid fa-chevron-left"></i></a>
+        <span class="brand-text">Zed<span class="brand-accent">Love</span></span>
+    </header>
+
+    <main class="login-viewport-container">
+        <div class="login-card-container">
+            
+            <div class="login-title-block">
+                <div style="color: var(--brand-red); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Step 4 of 6</div>
+                <h2>Your Interests</h2>
+                <p>Select the activities you enjoy doing the most</p>
+            </div>
+
+            <form class="login-form-group" action="register5.html" method="GET" id="registration-step-4-form">
+                <input type="hidden" name="user_interests" id="selected-interests-array" required>
+
+                <div class="interests-grid-layout">
+                    <div class="interest-selectable-pill" data-interest="football"><i class="fa-solid fa-football"></i><span class="interest-label-text">Football</span></div>
+                    <div class="interest-selectable-pill" data-interest="drinking"><i class="fa-solid fa-glass-cheers"></i><span class="interest-label-text">Drinking</span></div>
+                    <div class="interest-selectable-pill" data-interest="singing"><i class="fa-solid fa-microphone-lines"></i><span class="interest-label-text">Singing</span></div>
+                    <div class="interest-selectable-pill" data-interest="dancing"><i class="fa-solid fa-bolt"></i><span class="interest-label-text">Dancing</span></div>
+                    <div class="interest-selectable-pill" data-interest="cooking"><i class="fa-solid fa-kitchen-set"></i><span class="interest-label-text">Cooking</span></div>
+                </div>
+
+                <button type="submit" class="btn-submit-login" style="margin-top: 24px;">
+                    Continue <i class="fa-solid fa-arrow-right" style="margin-left: 6px; font-size: 14px;"></i>
+                </button>
+            </form>
+
+        </div>
+    </main>
+
+    <nav class="bottom-navigation-bar">
+        <a href="index.html" class="nav-item-node"><i class="fa-solid fa-fire"></i><span>Home</span></a>
+        <a href="#" class="nav-item-node"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></a>
+        <a href="chat.html" class="nav-item-node"><i class="fa-solid fa-comments"></i><span>Chat</span></a>
+        <a href="profile.html" class="nav-item-node active-tab"><i class="fa-solid fa-circle-user"></i><span>Profile</span></a>
+    </nav>
+
+    <script>
+        const pills = document.querySelectorAll('.interest-selectable-pill');
+        const hiddenInput = document.getElementById('selected-interests-array');
+        let activeInterests = [];
+
+        pills.forEach(pill => {
+            pill.addEventListener('click', function() {
+                const interestValue = this.getAttribute('data-interest');
+                if (this.classList.contains('is-active')) {
+                    this.classList.remove('is-active');
+                    activeInterests = activeInterests.filter(item => item !== interestValue);
+                } else {
+                    this.classList.add('is-active');
+                    activeInterests.push(interestValue);
+                }
+                hiddenInput.value = activeInterests.join(',');
+            });
+        });
+
+        document.getElementById('registration-step-4-form').addEventListener('submit', function(e) {
+            if (!hiddenInput.value) {
+                e.preventDefault();
+                alert("Please select at least one interest activity to proceed.");
+            }
+        });
+    </script>
+</body>
+</html>

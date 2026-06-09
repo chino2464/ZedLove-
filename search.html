@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ZedLove - Search Categories</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        /* Base Viewport Fix for Scrolling Content */
+        .main-viewport {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+            padding-top: 64px; /* Account for fixed top header */
+        }
+
+        /* HEADER REFACTOR: No side elements, brand logo perfectly centered */
+        .app-header {
+            width: 100%;
+            height: 64px;
+            background-color: var(--surface-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center; /* Absolutely centers the brand content */
+            padding: 0 16px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 50;
+            max-width: 412px;
+            margin: 0 auto;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .brand-text-center {
+            font-size: 24px; 
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            user-select: none;
+            color: var(--text-white);
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .brand-accent {
+            color: var(--brand-red);
+        }
+
+        /* FILTER ROW PLACEHOLDER (Untouched filter row with updated Search label) */
+        .filter-header-block {
+            padding: 16px 16px 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--bg-black);
+            width: 100%;
+        }
+
+        .explore-label {
+            color: var(--text-white);
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .inline-sort-pill {
+            position: relative;
+            background-color: #00bcd4; 
+            padding: 4px 24px 4px 12px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .inline-sort-pill select {
+            background: transparent;
+            border: none;
+            color: var(--text-white);
+            font-size: 15px;
+            font-weight: 700;
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+
+        .inline-sort-pill::after {
+            content: '\f078';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 10px;
+            font-size: 10px;
+            color: var(--text-white);
+            pointer-events: none;
+        }
+
+        /* SCROLLABLE GRID CONTAINER - Fixed bottom blank dead space masking cards */
+        .search-scroll-container {
+            padding: 8px 12px 0 12px;
+            width: 100%;
+            overflow-y: auto;
+            flex: 1;
+            margin-bottom: 0; /* Removed blank space blocking bottom grid cards */
+        }
+
+        /* GRID MATRIX LAYOUT - Maintained card size dimensions with bottom safe margin */
+        .profiles-grid-matrix {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            width: 100%;
+            padding-bottom: 90px; /* Protective padding allows cards to slide completely into view past bar */
+        }
+
+        .grid-category-card {
+            position: relative;
+            width: 100%;
+            height: 115px; 
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: var(--surface-card);
+            border: 1px solid var(--border-color);
+            text-decoration: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            transition: transform 0.15s ease;
+            display: block;
+        }
+
+        .grid-category-card:active {
+            transform: scale(0.96);
+        }
+
+        .grid-card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .grid-card-gradient {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 2;
+        }
+
+        /* Mid-point absolute center text alignment */
+        .grid-card-identity-center {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            z-index: 3;
+            padding: 0 6px;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .grid-display-name {
+            color: var(--text-white);
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.2px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 1px 2px rgba(0, 0, 0, 0.8);
+            text-transform: uppercase;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="app-header">
+        <a href="index.html" class="brand-text-center">Zed<span class="brand-accent">Love</span></a>
+    </header>
+
+    <main class="main-viewport">
+        
+        <div class="filter-header-block">
+            <span class="explore-label">Search by:</span>
+            <div class="inline-sort-pill">
+                <select id="category-filter-selector" aria-label="Sort Matrix Grid Scope">
+                    <option value="school">School</option>
+                    <option value="city">City</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="search-scroll-container">
+            <div class="profiles-grid-matrix" id="categories-grid-target">
+                </div>
+        </div>
+    </main>
+
+    <nav class="bottom-navigation-bar">
+        <a href="index.html" class="nav-item-node"><i class="fa-solid fa-fire"></i><span>Home</span></a>
+        <a href="search.html" class="nav-item-node active-tab"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></a>
+        <a href="rewards.html" class="nav-item-node"><i class="fa-solid fa-gift"></i><span>Rewards</span></a>
+        <a href="chat.html" class="nav-item-node"><i class="fa-solid fa-comments"></i><span>Chat</span></a>
+        <a href="profile.html" class="nav-item-node"><i class="fa-solid fa-circle-user"></i><span>Profile</span></a>
+    </nav>
+
+    <script>
+        // Data entries
+        const schoolsDataset = [
+            { name: "CBU", image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=400&q=80", link: "filtered-profiles.html?type=school&val=CBU" },
+            { name: "UNZA", image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&q=80", link: "filtered-profiles.html?type=school&val=UNZA" },
+            { name: "UNILUS", image: "https://images.unsplash.com/photo-1592280771190-3e2e4d571952?w=400&q=80", link: "filtered-profiles.html?type=school&val=UNILUS" },
+            { name: "Levy", image: "https://images.unsplash.com/photo-1519452635265-7b1fbfd1e4e0?w=400&q=80", link: "filtered-profiles.html?type=school&val=Levy" },
+            { name: "ZCAS", image: "https://images.unsplash.com/photo-1562774053-701939374585?w=400&q=80", link: "filtered-profiles.html?type=school&val=ZCAS" },
+            { name: "Evelyn Hone", image: "https://images.unsplash.com/photo-1498243691581-b145c3f54a5c?w=400&q=80", link: "filtered-profiles.html?type=school&val=EvelynHone" },
+            { name: "Mulungushi", image: "https://images.unsplash.com/photo-1525921429624-479b6c294520?w=400&q=80", link: "filtered-profiles.html?type=school&val=Mulungushi" },
+            { name: "Cavendish", image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&q=80", link: "filtered-profiles.html?type=school&val=Cavendish" },
+            { name: "Apex", image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&q=80", link: "filtered-profiles.html?type=school&val=Apex" },
+            { name: "Nortec", image: "https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=400&q=80", link: "filtered-profiles.html?type=school&val=Nortec" }
+        ];
+
+        const citiesDataset = [
+            { name: "Mongu", image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&q=80", link: "filtered-profiles.html?type=city&val=Mongu" },
+            { name: "Lusaka", image: "https://images.unsplash.com/photo-1542296332-2e4473fac563?w=400&q=80", link: "filtered-profiles.html?type=city&val=Lusaka" },
+            { name: "Kitwe", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&q=80", link: "filtered-profiles.html?type=city&val=Kitwe" },
+            { name: "Ndola", image: "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=400&q=80", link: "filtered-profiles.html?type=city&val=Ndola" },
+            { name: "Livingstone", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80", link: "filtered-profiles.html?type=city&val=Livingstone" },
+            { name: "Kabwe", image: "https://images.unsplash.com/photo-1449034446853-66c86144b0ad?w=400&q=80", link: "filtered-profiles.html?type=city&val=Kabwe" },
+            { name: "Chingola", image: "https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=400&q=80", link: "filtered-profiles.html?type=city&val=Chingola" },
+            { name: "Mufulira", image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&q=80", link: "filtered-profiles.html?type=city&val=Mufulira" }
+        ];
+
+        const gridTarget = document.getElementById('categories-grid-target');
+        const viewSelector = document.getElementById('category-filter-selector');
+
+        function renderActiveView(selectionType) {
+            gridTarget.innerHTML = "";
+            const contextData = (selectionType === "school") ? schoolsDataset : citiesDataset;
+
+            contextData.forEach(item => {
+                const cardNode = document.createElement('a');
+                cardNode.href = item.link;
+                cardNode.className = "grid-category-card";
+
+                cardNode.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="grid-card-img">
+                    <div class="grid-card-gradient"></div>
+                    <div class="grid-card-identity-center">
+                        <div class="grid-display-name">${item.name}</div>
+                    </div>
+                `;
+                gridTarget.appendChild(cardNode);
+            });
+        }
+
+        viewSelector.addEventListener('change', function() {
+            renderActiveView(this.value);
+        });
+
+        // Initialize view display setting
+        renderActiveView("school");
+    </script>
+</body>
+</html>

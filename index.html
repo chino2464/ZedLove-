@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ZedLove - Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <i class="fa-solid fa-bell header-left-notification"></i>
+        
+        <span class="brand-text">Zed<span class="brand-accent">Love</span></span>
+        
+        <div class="header-filter-widget">
+            <i class="fa-solid fa-sliders"></i>
+            <select aria-label="Age Filter Selection">
+                <option disabled selected>Age Filter</option>
+                <option>18 - 22 Years</option>
+                <option>23 - 27 Years</option>
+                <option>28 - 35 Years</option>
+                <option>36+ Years</option>
+            </select>
+        </div>
+    </header>
+
+    <main class="main-viewport">
+        <div class="profile-deck-card">
+            
+            <img src="images/pic.jpg" 
+                 onerror="this.src='https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500'" 
+                 alt="User Profile Display" 
+                 class="card-image">
+
+            <div class="message-sent-popup" id="sent-toast-overlay">
+                <span class="popup-glow-text">message sent</span>
+                <span class="popup-accent-mark">!</span>
+            </div>
+
+            <div class="card-gradient"></div>
+
+            <div class="card-content-overlay">
+                <div class="identity-row-container">
+                    <div class="identity-header">
+                        <h2 id="profile-name-display">Chinoya <span>24</span></h2>
+                    </div>
+                    <div class="status-badge is-online">
+                        Online
+                    </div>
+                </div>
+
+                <p class="location-string">
+                    <i class="fa-solid fa-location-dot"></i> Lives in Mongu
+                </p>
+
+                <p class="whatsapp-field-string">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp: 09715*****
+                </p>
+
+                <div class="btn-see-more">
+                    See More..
+                </div>
+
+                <div class="interaction-control-row">
+                    <button class="action-circle-btn btn-close-x" aria-label="Pass Profile">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    
+                    <button class="action-circle-btn btn-whatsapp-chat" aria-label="WhatsApp Contact">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </button>
+
+                    <button class="action-circle-btn btn-heart-like" aria-label="Like Profile">
+                        <i class="fa-solid fa-heart"></i>
+                    </button>
+
+                    <button class="btn-hey-pill" id="action-hey-trigger" aria-label="Send Greeting">
+                        Hi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FULLY ROUTED MATRIX NAVBAR -->
+    <nav class="bottom-navigation-bar">
+        <a href="index.html" class="nav-item-node active-tab"><i class="fa-solid fa-fire"></i><span>Home</span></a>
+        <a href="search.html" class="nav-item-node"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></a>
+        <a href="rewards.html" class="nav-item-node"><i class="fa-solid fa-gift"></i><span>Rewards</span></a>
+        <a href="chat.html" class="nav-item-node"><i class="fa-solid fa-comments"></i><span>Chat</span></a>
+        <a href="profile.html" class="nav-item-node"><i class="fa-solid fa-circle-user"></i><span>Profile</span></a>
+    </nav>
+
+    <script>
+        document.getElementById('action-hey-trigger').addEventListener('click', function() {
+            const popup = document.getElementById('sent-toast-overlay');
+            popup.classList.add('popup-active');
+            
+            setTimeout(() => {
+                popup.classList.remove('popup-active');
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

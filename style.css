@@ -1,0 +1,596 @@
+/* 1. DESIGN SYSTEM VARIABLES */
+:root {
+    --bg-black: #000000;
+    --surface-dark: #0d0d0d;
+    --surface-card: #141414;
+    --brand-red: #e6001a;
+    --brand-red-hover: #cc0017;
+    --text-white: #ffffff;
+    --text-gray: #a1a1aa;
+    --text-dark-gray: #71717a;
+    --border-color: #27272a;
+    --input-bg: #1a1a1a;
+    
+    /* Status Indicators */
+    --status-online-bg: #e6001a;  
+    --status-online-text: #ffffff;
+}
+
+/* 2. BASE RESET - LOCKED TO PREVENT BODY SCROLLING */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    background-color: var(--bg-black);
+    color: var(--text-white);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    width: 100%;
+    height: 100vh;
+    height: -webkit-fill-available; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+}
+
+/* 3. APP HEADER WITH SIDE CONTROLS */
+.app-header {
+    width: 100%;
+    height: 64px;
+    background-color: var(--surface-dark);
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    padding: 0 16px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    max-width: 412px;
+    margin: 0 auto;
+}
+
+.header-left-notification {
+    color: var(--text-white);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.brand-text {
+    font-size: 26px; 
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    user-select: none;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.brand-accent {
+    color: var(--brand-red);
+}
+
+.header-filter-widget {
+    position: relative;
+    color: var(--text-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.header-filter-widget i {
+    font-size: 20px;
+}
+
+.header-filter-widget select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* 4. MAIN CARD VIEWPORT - FULL SIZE IMAGE CONTAINER */
+.main-viewport {
+    width: 100%;
+    max-width: 412px;
+    margin: 0 auto;
+    padding-top: 64px;    
+    padding-bottom: 74px; 
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.profile-deck-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: var(--surface-card);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+}
+
+.card-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.card-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, #000000 0%, rgba(0,0,0,0.5) 45%, rgba(0,0,0,0) 80%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* 5. INTERFACING PROFILE CONTENT OVERLAY */
+.card-content-overlay {
+    position: relative;
+    z-index: 3;
+    padding: 20px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.identity-row-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.identity-header h2 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+}
+
+.identity-header span {
+    font-weight: 400;
+    color: var(--text-white);
+    font-size: 26px;
+    margin-left: 6px;
+}
+
+.status-badge {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 20px;
+    text-transform: capitalize;
+}
+
+.status-badge.is-online {
+    background-color: var(--status-online-bg);
+    color: var(--status-online-text);
+}
+
+.location-string, .whatsapp-field-string {
+    font-size: 15px;
+    color: #f4f4f5;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+}
+
+.location-string i {
+    color: var(--brand-red); 
+}
+
+.whatsapp-field-string i {
+    color: #25d366; 
+    font-size: 16px;
+}
+
+.btn-see-more {
+    align-self: flex-start;
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    color: var(--text-white);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    text-align: center;
+    cursor: pointer;
+    margin-top: 2px;
+}
+
+/* 6. SEMI-TRANSPARENT INTERACTION CONTROLS ROW */
+.interaction-control-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: 12px;
+    padding: 0 4px;
+}
+
+.action-circle-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background-color: rgba(255, 255, 255, 0.25); 
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px; 
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: transform 0.1s ease, background-color 0.2s ease;
+}
+
+.btn-hey-pill {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background-color: rgba(255, 255, 255, 0.25); 
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: var(--text-white);
+    font-weight: 800;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: transform 0.1s ease, background-color 0.2s ease;
+}
+
+.action-circle-btn:active, .btn-hey-pill:active {
+    transform: scale(0.92);
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.btn-close-x {
+    color: #ffffff; 
+}
+
+.btn-whatsapp-chat {
+    color: #25d366;
+}
+
+.btn-heart-like {
+    color: var(--brand-red);
+}
+
+/* 7. SYSTEM COLOR CORRESPONDING SENT POPUP OVERLAY */
+.message-sent-popup {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.5);
+    background-color: rgba(0, 0, 0, 0.85);
+    border: 2px solid var(--brand-red); 
+    padding: 16px 28px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 0 25px rgba(230, 0, 26, 0.5);
+    z-index: 40;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s ease;
+}
+
+.message-sent-popup.popup-active {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.popup-glow-text {
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.2px;
+}
+
+.popup-accent-mark {
+    color: var(--brand-red); 
+    font-size: 24px;
+    font-weight: 900;
+    animation: pulseAlert 0.5s infinite alternate;
+}
+
+@keyframes pulseAlert {
+    from { opacity: 0.6; }
+    to { opacity: 1; }
+}
+
+/* 8. SCROLLABLE CHAT MESSAGES LOG VIEWPORT */
+.chat-viewport-scroller {
+    width: 100%;
+    max-width: 412px;
+    margin: 0 auto;
+    padding-top: 64px;    
+    padding-bottom: 74px; 
+    height: 100%;
+    background-color: #ffffff;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-view-title-block {
+    padding: 20px 16px 8px 16px;
+}
+
+.chat-view-title-block h2 {
+    color: #0891b2;
+    font-size: 22px;
+    font-weight: 800;
+    position: relative;
+    display: inline-block;
+}
+
+.chat-view-title-block h2::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 100%;
+    border-bottom: 2px dashed #0891b2;
+}
+
+.chat-logs-stack {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding-top: 12px;
+}
+
+.chat-row-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    gap: 16px;
+    text-decoration: none;
+    border-bottom: 1px solid #e4e4e7;
+    transition: background-color 0.2s ease;
+}
+
+.chat-row-item:active {
+    background-color: #f4f4f5;
+}
+
+.chat-avatar-frame {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #e4e4e7;
+    border: 1px solid #d4d4d8;
+}
+
+.chat-meta-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.chat-user-name {
+    color: #18181b;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.chat-preview-subtext {
+    color: #71717a;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.chat-new-tag {
+    color: #ec4899;
+    font-weight: 600;
+}
+
+.chat-empty-state {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    gap: 16px;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.chat-empty-state i {
+    font-size: 56px;
+    color: #d4d4d8;
+}
+
+.chat-empty-state p {
+    color: #71717a;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* 9. PROFILE LOGIN LAYOUT STRUCTURE */
+.login-viewport-container {
+    width: 100%;
+    max-width: 412px;
+    margin: 0 auto;
+    padding: 84px 16px 94px 16px; 
+    height: 100%;
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+    overflow-y: auto; 
+}
+
+.login-card-container {
+    width: 100%;
+    background-color: var(--surface-card);
+    border-radius: 24px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 28px 20px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.7);
+}
+
+.login-title-block {
+    margin-bottom: 24px;
+}
+
+.login-title-block h2 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+}
+
+.login-title-block p {
+    font-size: 14px;
+    color: var(--text-gray);
+}
+
+.login-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+}
+
+.input-wrapper label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-gray);
+}
+
+.input-field-node {
+    width: 100%;
+    height: 50px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0 16px 0 44px; 
+    color: var(--text-white);
+    font-size: 15px;
+    outline: none;
+}
+
+.input-field-node:focus {
+    border-color: var(--brand-red);
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    top: 35px; 
+    color: var(--text-dark-gray);
+    font-size: 15px;
+    pointer-events: none;
+}
+
+.btn-submit-login {
+    width: 100%;
+    height: 50px;
+    background-color: var(--brand-red);
+    color: var(--text-white);
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.signup-redirect-footer {
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-gray);
+    margin-top: 24px;
+}
+
+.signup-redirect-footer a {
+    color: var(--brand-red);
+    text-decoration: none;
+    font-weight: 700;
+    margin-left: 4px;
+}
+
+/* 10. BOTTOM APP NAVIGATION BAR - REFACTORED FOR 5 ITEMS */
+.bottom-navigation-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 74px;
+    background-color: var(--surface-dark);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 4px 4px 12px 4px;
+    z-index: 50;
+    max-width: 412px;
+    margin: 0 auto;
+}
+
+.nav-item-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    flex: 1;
+    height: 100%;
+    color: var(--text-dark-gray);
+    user-select: none;
+}
+
+.nav-item-node.active-tab {
+    color: var(--brand-red);
+}
+
+.nav-item-node i {
+    font-size: 20px;
+}
+
+.nav-item-node span {
+    font-size: 10px;
+    font-weight: 600;
+    margin-top: 4px;
+}
